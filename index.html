@@ -16,6 +16,9 @@
   --faint:#1F2937;
   --accent:#0F4C81;
   --accent-teal:#0D9488;
+  --naver-green:#007A35;
+  --naver-press:#00682D;
+  --naver-link:#007A35;
   --accent-soft:#E4F2F0;
   --accent-ink:#08423E;
   --on-accent:#FFFFFF;
@@ -53,6 +56,7 @@
     --faint:#E5E7EB;
     --accent:#4FA9E8;
     --accent-teal:#2DD4BF;
+    --naver-link:#22C55E;
     --accent-soft:rgb(45 212 191 / .18);
     --accent-ink:#86E3D8;
     --on-accent:#FFFFFF;
@@ -588,7 +592,7 @@ main{
 .clinic-name a{
   color:var(--text);
   text-decoration:underline;
-  text-decoration-color:var(--accent-teal);
+  text-decoration-color:var(--naver-link);
   text-decoration-thickness:4px;
   text-underline-offset:7px;
   display:inline-block;
@@ -614,16 +618,19 @@ main{
   margin:18px 0 0;
   padding:14px 16px;
   border-radius:16px;
-  background:var(--accent-soft);
-  color:var(--accent-ink);
-  border:2px solid var(--accent-teal);
+  background:var(--naver-green);
+  color:#FFFFFF;
+  border:0;
   font-size:24px;
   line-height:1.35;
   font-weight:800;
   text-decoration:none;
-  transition:transform 120ms ease-out;
+  transition:transform 120ms ease-out, background-color 150ms ease-out;
 }
-.clinic-naver:active{transform:scale(.97)}
+.clinic-naver:active{transform:scale(.97); background:var(--naver-press)}
+@media (hover:hover){
+  .clinic-naver:hover{background:var(--naver-press)}
+}
 .clinic-naver:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
 .clinic-info{
   margin:18px 0 0;
