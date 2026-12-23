@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>뇌졸중 위험도 자가 체크</title>
+<style>
+:root{
+  color-scheme: light;
+  --ground:#F4F7F9;
+  --card:#FFFFFF;
+  --fill:#EEF3F6;
+  --text:#000000;
+  --quiet:#1F2937;
+  --faint:#1F2937;
+  --accent:#0F4C81;
+  --accent-teal:#0D9488;
+  --accent-soft:#E4F2F0;
+  --accent-ink:#08423E;
+  --on-accent:#FFFFFF;
+  --hero-1:#0F4C81;
+  --hero-2:#0B6E66;
+  --hero-ink:#FFFFFF;
+  --hero-sub:#FFFFFF;
+  --track:#B9CBD4;
+  --opt-border:#8FA3B3;
+  --opt-on-bg:#0F4C81;
+  --opt-on-ink:#FFFFFF;
+  --badge-bg:#0F4C81;
+  --badge-ink:#FFFFFF;
+  --badge-red-bg:#B3261E;
+  --badge-red-ink:#FFFFFF;
+  --focus:#0F4C81;
+  --green-dot:#0C6B2B;
+  --green-bg:#DDF1E4;
+  --green-ink:#094A1F;
+  --amber-dot:#8A5200;
+  --amber-bg:#FBEFD3;
+  --amber-ink:#5C3700;
+  --red-dot:#B3261E;
+  --red-bg:#FCE7E5;
+  --red-ink:#8A1811;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#0E1114;
+    --card:#1A1E23;
+    --fill:rgb(255 255 255 / .10);
+    --text:#FFFFFF;
+    --quiet:#F3F4F6;
+    --faint:#E5E7EB;
+    --accent:#4FA9E8;
+    --accent-teal:#2DD4BF;
+    --accent-soft:rgb(45 212 191 / .18);
+    --accent-ink:#86E3D8;
+    --on-accent:#FFFFFF;
+    --hero-1:#13466F;
+    --hero-2:#0B625B;
+    --hero-ink:#FFFFFF;
+    --hero-sub:#FFFFFF;
+    --track:rgb(255 255 255 / .30);
+    --opt-border:rgb(255 255 255 / .40);
+    --opt-on-bg:#1F74AB;
+    --opt-on-ink:#FFFFFF;
+    --badge-bg:#1D5C8F;
+    --badge-ink:#FFFFFF;
+    --badge-red-bg:#B83A31;
+    --badge-red-ink:#FFFFFF;
+    --focus:#7CC6F5;
+    --green-dot:#58D17C;
+    --green-bg:rgb(88 209 124 / .20);
+    --green-ink:#8CE6A8;
+    --amber-dot:#F0B84A;
+    --amber-bg:rgb(240 184 74 / .20);
+    --amber-ink:#F6CA79;
+    --red-dot:#FF8076;
+    --red-bg:rgb(255 128 118 / .20);
+    --red-ink:#FFA39B;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:"Malgun Gothic", "맑은 고딕", Pretendard, system-ui, sans-serif;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  font-size:25px;
+  line-height:1.5;
+}
+main{
+  max-width:760px;
+  margin:0 auto;
+  padding:16px 14px calc(56px + env(safe-area-inset-bottom));
+}
+
+/* hero header */
+.hero{
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgb(255 255 255 / .14) 0%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 100%);
+  color:var(--hero-ink);
+  border-radius:24px;
+  padding:28px 20px 22px;
+  box-shadow:0 10px 26px rgb(15 76 129 / .20);
+}
+@media (prefers-color-scheme: dark){
+  .hero{box-shadow:0 10px 26px rgb(0 0 0 / .35)}
+}
+.hero h1{
+  margin:0;
+  font-size:clamp(42px, 11vw, 48px);
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.hero .subtitle{
+  margin:14px 0 0;
+  font-size:25px;
+  line-height:1.5;
+  color:var(--hero-sub);
+  font-weight:700;
+}
+.hero .hero-disclaimer{
+  margin:16px 0 0;
+  background:rgb(0 0 0 / .28);
+  border-radius:14px;
+  padding:12px 14px;
+  font-size:21px;
+  line-height:1.5;
+  font-weight:700;
+  color:#FFFFFF;
+}
+
+.card{
+  background:var(--card);
+  border-radius:22px;
+  padding:24px 18px;
+  margin-top:16px;
+}
+.sec-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.sec-num{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--badge-bg);
+  color:var(--badge-ink);
+  font-size:26px;
+  font-weight:800;
+  line-height:1;
+}
+.sec-num.red{background:var(--badge-red-bg); color:var(--badge-red-ink)}
+.card-title{
+  margin:0;
+  font-size:30px;
+  line-height:1.3;
+  font-weight:800;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+}
+.card-sub{
+  margin:12px 0 0;
+  font-size:25px;
+  line-height:1.5;
+  color:var(--quiet);
+  font-weight:700;
+}
+
+/* progress */
+.progress-wrap{
+  margin-top:16px;
+  background:var(--accent-soft);
+  border-radius:16px;
+  padding:14px 16px 16px;
+}
+.progress-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  margin-bottom:10px;
+}
+.progress-label{
+  font-size:21px;
+  font-weight:800;
+  color:var(--accent-ink);
+}
+.progress-count{
+  font-size:21px;
+  font-weight:800;
+  color:var(--accent-ink);
+}
+.progress-track{
+  height:14px;
+  border-radius:999px;
+  background:var(--track);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--accent) 0%, var(--accent-teal) 100%);
+  transition:width 200ms ease-out;
+}
+
+/* tags */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:25px;
+  line-height:1.35;
+  font-weight:800;
+  white-space:normal;
+}
+.tag .dot{width:12px; height:12px; border-radius:50%; background:currentColor; flex:none}
+.tag.green{background:var(--green-bg); color:var(--green-ink)}
+.tag.amber{background:var(--amber-bg); color:var(--amber-ink)}
+.tag.red{background:var(--red-bg); color:var(--red-ink)}
+
+/* result card */
+.result-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 14px;
+  margin-top:10px;
+}
+.score-line{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
+.score{font-size:72px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--accent)}
+@media (prefers-color-scheme: dark){
+  .score{color:var(--accent-ink)}
+}
+.score-unit{font-size:30px; font-weight:800}
+.score-max{font-size:22px; font-weight:700; color:var(--quiet); margin-left:4px}
+.result-hint{
+  margin:12px 0 0;
+  font-size:25px;
+  line-height:1.5;
+  color:var(--quiet);
+  font-weight:700;
+}
+.tips{
+  list-style:none;
+  margin:16px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.tips li{
+  position:relative;
+  background:var(--fill);
+  border-radius:16px;
+  padding:16px 16px 16px 52px;
+  font-size:25px;
+  line-height:1.5;
+  font-weight:700;
+}
+.tips li::before{
+  content:"";
+  position:absolute;
+  left:20px;
+  top:31px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--state-dot, var(--quiet));
+}
+.result[data-state="green"]{--state-dot:var(--green-dot)}
+.result[data-state="amber"]{--state-dot:var(--amber-dot)}
+.result[data-state="red"]{--state-dot:var(--red-dot)}
+
+/* tailored guide */
+.guide{
+  margin-top:24px;
+  padding-top:20px;
+  border-top:2px solid var(--track);
+}
+.guide-title{
+  margin:0;
+  font-size:30px;
+  line-height:1.35;
+  font-weight:800;
+  color:var(--accent-ink);
+  letter-spacing:-.01em;
+}
+.guide-sub{
+  margin:10px 0 0;
+  font-size:25px;
+  line-height:1.5;
+  color:var(--quiet);
+  font-weight:700;
+}
+.guide-list{
+  list-style:none;
+  margin:16px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.guide-list li{
+  background:var(--fill);
+  border-radius:16px;
+  padding:16px;
+}
+.guide-tag{
+  display:inline-block;
+  margin-bottom:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+  font-size:22px;
+  line-height:1.35;
+  font-weight:800;
+}
+.guide-text{
+  font-size:25px;
+  line-height:1.5;
+  font-weight:700;
+  color:var(--text);
+}
+.guide-text strong{font-weight:800}
+
+.result-disclaimer{
+  margin:20px 0 0;
+  font-size:21px;
+  line-height:1.5;
+  font-weight:700;
+  color:var(--text);
+}
+.reset{
+  appearance:none;
+  border:0;
+  display:block;
+  width:100%;
+  min-height:70px;
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:var(--accent);
+  color:var(--on-accent);
+  font:inherit;
+  font-size:26px;
+  font-weight:800;
+  line-height:1.3;
+  cursor:pointer;
+  transition:transform 120ms ease-out, opacity 150ms ease-out;
+}
+@media (prefers-color-scheme: dark){
+  .reset{background:#1F74AB; color:#FFFFFF}
+}
+.reset:active{transform:scale(.97)}
+.reset:disabled{background:var(--fill); color:var(--quiet); border:2px solid var(--opt-border); opacity:1; cursor:default; transform:none}
+.reset:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+
+/* checklist */
+.item{margin-top:28px}
+.item:first-of-type{margin-top:22px}
+.q{
+  margin:0 0 14px;
+  font-size:28px;
+  line-height:1.38;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.opts{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.opt{
+  appearance:none;
+  border:2px solid var(--opt-border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  width:100%;
+  min-width:0;
+  min-height:72px;
+  padding:16px 14px;
+  border-radius:16px;
+  background:var(--fill);
+  color:var(--text);
+  font:inherit;
+  font-size:26px;
+  line-height:1.35;
+  font-weight:800;
+  word-break:keep-all;
+  text-wrap:balance;
+  cursor:pointer;
+  transition:transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{
+  background:var(--opt-on-bg);
+  border-color:var(--opt-on-bg);
+  color:var(--opt-on-ink);
+}
+.opt:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+
+/* BE-FAST */
+.fast-warn{
+  margin:16px 0 0;
+  background:var(--red-bg);
+  color:var(--red-ink);
+  border-radius:16px;
+  padding:16px 18px;
+  font-size:25px;
+  line-height:1.45;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.fast{
+  list-style:none;
+  margin:16px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.fast li{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:72px;
+  padding:16px;
+  border-radius:16px;
+  background:var(--fill);
+}
+.letter{
+  flex:none;
+  width:38px;
+  font-size:30px;
+  line-height:1;
+  font-weight:800;
+  color:var(--red-ink);
+  text-align:center;
+}
+.fast-name{font-size:26px; font-weight:800; line-height:1.35; margin-bottom:4px}
+.fast-desc{font-size:24px; line-height:1.5; color:var(--text); font-weight:600}
+
+/* evidence */
+.evidence-intro{
+  margin:12px 0 0;
+  font-size:22px;
+  line-height:1.5;
+  font-weight:700;
+  color:var(--quiet);
+}
+.evidence-list{
+  list-style:none;
+  margin:18px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.evidence-list li{
+  background:var(--fill);
+  border-radius:16px;
+  padding:18px 16px;
+}
+.ev-name{
+  margin:0;
+  font-size:24px;
+  line-height:1.35;
+  font-weight:800;
+  color:var(--text);
+  letter-spacing:-.01em;
+}
+.ev-desc{
+  margin:8px 0 0;
+  font-size:22px;
+  line-height:1.5;
+  font-weight:600;
+  color:var(--text);
+}
+.evidence-list li.evidence-note{
+  background:var(--accent-soft);
+}
+.evidence-list li.evidence-note .ev-name{
+  color:var(--accent-ink);
+}
+
+/* clinic info */
+.clinic-label{
+  margin:0;
+  display:inline-block;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+  border-radius:999px;
+  padding:8px 18px;
+  font-size:24px;
+  line-height:1.3;
+  font-weight:800;
+}
+.clinic-name{
+  margin:16px 0 0;
+  font-size:34px;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--text);
+}
+.clinic-open{
+  margin:10px 0 0;
+  font-size:23px;
+  line-height:1.4;
+  font-weight:700;
+  color:var(--quiet);
+}
+.clinic-info{
+  margin:18px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.clinic-row{
+  background:var(--fill);
+  border-radius:16px;
+  padding:14px 16px;
+}
+.clinic-row dt{
+  margin:0 0 6px;
+  font-size:21px;
+  line-height:1.35;
+  font-weight:800;
+  color:var(--accent-ink);
+}
+.clinic-row dd{
+  margin:0;
+  font-size:25px;
+  line-height:1.45;
+  font-weight:700;
+  color:var(--text);
+}
+.clinic-hours{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.clinic-hours li{
+  font-size:25px;
+  line-height:1.45;
+  font-weight:700;
+}
+.clinic-note{
+  font-size:22px;
+  font-weight:700;
+  color:var(--quiet);
+}
+.clinic-source{
+  margin:16px 0 0;
+  font-size:21px;
+  line-height:1.5;
+  font-weight:600;
+  color:var(--quiet);
+}
+
+/* footer */
+.foot{
+  margin-top:20px;
+  padding:0 6px;
+  font-size:21px;
+  line-height:1.55;
+  color:var(--quiet);
+  font-weight:600;
+}
+.foot p{margin:0}
+.foot p + p{margin-top:8px}
+
+@media (max-width:380px){
+  main{padding:16px 12px calc(56px + env(safe-area-inset-bottom))}
+  .hero{padding:24px 16px 20px; border-radius:20px}
+  .card{padding:20px 12px}
+  .sec-head{gap:10px}
+  .sec-num{width:38px; height:38px; font-size:24px}
+  .opt{padding:16px 12px}
+  .fast li, .guide-list li{padding:14px 12px}
+  .tips li{padding:16px 14px 16px 48px}
+  .tips li::before{left:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>뇌졸중 위험도 자가 체크</h1>
+    <p class="subtitle">공개된 위험인자 8가지를 눌러 점수로 모아 보는 참고용 체크리스트입니다.</p>
+    <p class="hero-disclaimer">공개 의학 위험인자 기반 참고용 체크리스트입니다. 의학적 진단이 아니며 진료·검사를 대체하지 않습니다.</p>
+  </header>
+
+  <section class="card" aria-labelledby="checkTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">1</span>
+      <h2 class="card-title" id="checkTitle">위험인자 체크리스트</h2>
+    </div>
+    <p class="card-sub">해당하는 것 하나를 누르면 저장되고, 맨 아래 최종 결과 카드에 점수와 맞춤 안내가 함께 표시됩니다.</p>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label">진행</span>
+        <span class="progress-count" id="progressCount">0 / 8 항목 응답</span>
+      </div>
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="응답한 항목 수">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <div id="items"></div>
+  </section>
+
+  <section class="card" aria-labelledby="fastTitle">
+    <div class="sec-head">
+      <span class="sec-num red" aria-hidden="true">2</span>
+      <h2 class="card-title" id="fastTitle">BE-FAST 응급 신호 체크</h2>
+    </div>
+    <p class="fast-warn">하나라도 해당하면 지체 없이 119에 전화해야 합니다.</p>
+    <ul class="fast">
+      <li><span class="letter">B</span><div><div class="fast-name">Balance · 균형</div><div class="fast-desc">갑자기 균형을 잃거나 몸이 한쪽으로 쏠림</div></div></li>
+      <li><span class="letter">E</span><div><div class="fast-name">Eyes · 눈</div><div class="fast-desc">갑자기 한쪽 눈이 잘 안 보이거나 시야가 이상함</div></div></li>
+      <li><span class="letter">F</span><div><div class="fast-name">Face · 얼굴</div><div class="fast-desc">웃었을 때 한쪽 얼굴이 처짐</div></div></li>
+      <li><span class="letter">A</span><div><div class="fast-name">Arms · 팔</div><div class="fast-desc">한쪽 팔·다리에 힘이 빠짐</div></div></li>
+      <li><span class="letter">S</span><div><div class="fast-name">Speech · 말</div><div class="fast-desc">말이 어눌하거나 말이 잘 안 나옴</div></div></li>
+      <li><span class="letter">T</span><div><div class="fast-name">Time · 시간</div><div class="fast-desc">증상이 시작된 시각을 확인하고 즉시 119에 전화해야 합니다</div></div></li>
+    </ul>
+  </section>
+
+  <section class="card result" id="resultCard" aria-labelledby="resultTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">3</span>
+      <h2 class="card-title" id="resultTitle">최종 결과</h2>
+    </div>
+    <div class="result-top">
+      <div class="score-line">
+        <span class="score" id="score">—</span>
+        <span class="score-unit" id="scoreUnit" hidden>점</span>
+        <span class="score-max" id="scoreMax" hidden>/ 15점</span>
+      </div>
+      <span class="tag" id="gradeTag" hidden><span class="dot"></span><span id="gradeText"></span></span>
+    </div>
+    <p class="result-hint" id="resultHint">위 체크리스트 8개 항목에 모두 답하면 참고 점수·등급과 맞춤 안내가 여기에 표시됩니다.</p>
+    <ul class="tips" id="tips" hidden></ul>
+    <div class="guide" id="guide" hidden>
+      <h3 class="guide-title" id="guideTitle">참고 검사 · 해야 할 행동</h3>
+      <p class="guide-sub">선택하신 항목에 맞춘 참고 안내입니다. 검사·치료 여부는 진료 의사와 상의하세요.</p>
+      <ul class="guide-list" id="guideList"></ul>
+    </div>
+    <p class="result-disclaimer">공개 의학 위험인자 기반 참고용 체크리스트입니다. 의학적 진단이 아니며 진료·검사를 대체하지 않습니다.</p>
+    <button class="reset" id="resetBtn" type="button" disabled>다시 체크하기</button>
+  </section>
+
+  <section class="card" aria-labelledby="evidenceTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">4</span>
+      <h2 class="card-title" id="evidenceTitle">의학적 근거 · 참고 기준</h2>
+    </div>
+    <p class="evidence-intro">이 체크리스트가 참고한 공개 공식 자료를 쉽게 풀어 정리했습니다.</p>
+    <ul class="evidence-list">
+      <li>
+        <h3 class="ev-name">프래밍햄 뇌졸중 위험도 연구 (Framingham Stroke Risk Profile · FSRP)</h3>
+        <p class="ev-desc">미국 심장·뇌졸중 장기 추적 연구(1948년 시작)를 기반으로, 나이·혈압·당뇨·흡연·심장질환 등 주요 위험인자가 향후 뇌졸중 위험과 관련 있음을 보인 대표 의학 지표입니다.</p>
+      </li>
+      <li>
+        <h3 class="ev-name">세계뇌졸중기구 (WSO · World Stroke Organization)</h3>
+        <p class="ev-desc">생활습관·만성질환·가족력 기반 뇌졸중 예방 체크 항목과 공개 위험 평가 안내(Stroke Riskometer 등)의 국제 기준을 제시합니다.</p>
+      </li>
+      <li>
+        <h3 class="ev-name">미국심장협회·미국뇌졸중협회 (AHA/ASA) 뇌졸중 1차 예방 권고안</h3>
+        <p class="ev-desc">고혈압·당뇨·고지혈증·심방세동 관리, 금연, 규칙적 유산소 운동 등 위험인자 관리의 필요성과 의료진 상담 원칙을 정리합니다.</p>
+      </li>
+      <li>
+        <h3 class="ev-name">질병관리청 · 대한뇌졸중학회 공개 안내 (BE-FAST 응급 신호)</h3>
+        <p class="ev-desc">갑작스러운 균형·시야·얼굴·팔다리 마비·언어 장애가 나타날 때 시간을 지체하지 말고 즉시 119에 신고해야 한다는 응급 인지 기준입니다.</p>
+      </li>
+      <li class="evidence-note">
+        <h3 class="ev-name">점수 해석 주의</h3>
+        <p class="ev-desc">이 앱의 0~15점은 위 공개 위험인자를 이해하기 쉽게 단순 합산한 교육·참고용 점수이며, 실제 개인별 10년 발병률(%) 계산이나 의학적 진단·처방을 대신하지 않습니다.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card clinic" aria-labelledby="clinicTitle">
+    <h2 class="clinic-label" id="clinicTitle">의료기관 안내</h2>
+    <p class="clinic-name">광명역새빛내과의원</p>
+    <p class="clinic-open">2019년 11월 개설</p>
+    <dl class="clinic-info">
+      <div class="clinic-row">
+        <dt>진료과목</dt>
+        <dd>내과 · 가정의학과</dd>
+      </div>
+      <div class="clinic-row">
+        <dt>진료시간</dt>
+        <dd>
+          <ul class="clinic-hours">
+            <li>월·화·목·금 08:30~17:50 <span class="clinic-note">(점심 12:50~14:00)</span></li>
+            <li>수요일 08:30~12:50 (오후 휴진)</li>
+            <li>토요일 08:30~13:40</li>
+            <li>일·공휴일 휴진</li>
+          </ul>
+        </dd>
+      </div>
+      <div class="clinic-row">
+        <dt>주소</dt>
+        <dd>경기도 광명시 새빛공원로 67, 광명역자이타워 A동 325~327호 (일직동)</dd>
+      </div>
+      <div class="clinic-row">
+        <dt>오시는 길</dt>
+        <dd>KTX 광명역 5번 출구 약 400m(도보 7분)</dd>
+      </div>
+      <div class="clinic-row">
+        <dt>전화</dt>
+        <dd>02-6332-5070</dd>
+      </div>
+    </dl>
+    <p class="clinic-source">출처: 국민건강보험공단 공개안내 / 의료법 제57조 제3항 기재사항</p>
+  </section>
+
+  <footer class="foot">
+    <p>출처 안내: Framingham Stroke Risk Profile · 세계뇌졸중기구(WSO) 공개 위험인자 참고</p>
+    <p>공개 의학 위험인자 기반 참고용 체크리스트입니다. 의학적 진단이 아니며 진료·검사를 대체하지 않습니다.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var LS_PREFIX = 'stroke-risk-check.';
+
+  var ITEMS = [
+    { key:'age', q:'나이대', options:[
+      {v:'under50', t:'50세 미만', s:0},
+      {v:'50to59', t:'50~59세', s:1},
+      {v:'60to69', t:'60~69세', s:2},
+      {v:'70plus', t:'70세 이상', s:3}
+    ]},
+    { key:'bp', q:'혈압', options:[
+      {v:'normal', t:'정상 (120 미만)', s:0},
+      {v:'elevated', t:'주의 · 전단계 (120~139)', s:1},
+      {v:'high', t:'고혈압 (140 이상 또는 약 복용)', s:2}
+    ]},
+    { key:'diabetes', q:'당뇨병 진단 또는 공복혈당 높음', options:[
+      {v:'no', t:'아니오', s:0},
+      {v:'yes', t:'예', s:2}
+    ]},
+    { key:'smoking', q:'흡연', options:[
+      {v:'never', t:'비흡연', s:0},
+      {v:'past', t:'과거 흡연', s:1},
+      {v:'current', t:'현재 흡연', s:2}
+    ]},
+    { key:'heart', q:'심장질환 (심방세동·협심증 등)', options:[
+      {v:'no', t:'아니오', s:0},
+      {v:'yes', t:'예', s:3}
+    ]},
+    { key:'cholesterol', q:'고지혈증 (콜레스테롤 높음)', options:[
+      {v:'no', t:'아니오', s:0},
+      {v:'yes', t:'예', s:1}
+    ]},
+    { key:'exercise', q:'주 3회 이상 유산소 운동', options:[
+      {v:'yes', t:'예', s:0},
+      {v:'no', t:'아니오', s:1}
+    ]},
+    { key:'family', q:'뇌졸중 가족력 (부모·형제)', options:[
+      {v:'no', t:'아니오', s:0},
+      {v:'yes', t:'예', s:1}
+    ]}
+  ];
+
+  var GRADES = {
+    green: {
+      label:'낮은 편 (참고)',
+      short:'낮은 편',
+      tips:[
+        '지금의 생활 습관을 꾸준히 이어 가는 것을 고려하세요.',
+        '혈압·혈당·콜레스테롤은 정기 검진으로 확인해 두는 것을 고려하세요.',
+        '갑자기 마비나 말이 어눌해지면 지체 없이 119에 전화해야 합니다.'
+      ]
+    },
+    amber: {
+      label:'관리 필요 (참고)',
+      short:'관리 필요',
+      tips:[
+        '가정에서 혈압과 혈당을 재어 보고, 높으면 가까운 의원에서 상담해 보시는 것을 고려하세요.',
+        '담배를 피우고 있다면 금연을 고려하세요.',
+        '주 3회 이상, 30분 걷기 같은 유산소 운동을 고려하세요.'
+      ]
+    },
+    red: {
+      label:'주의 · 상담 권장 (참고)',
+      short:'주의 · 상담 권장',
+      tips:[
+        '가까운 의원이나 보건소에서 혈압·혈당·콜레스테롤 검사와 상담을 고려하세요.',
+        '복용 중인 약이 있다면 거르지 말고 꾸준히 복용하는 것이 좋습니다.',
+        '짜게 먹지 않고 담배와 술은 줄이는 것을 고려하세요.',
+        '얼굴 처짐·말 어눌함 같은 증상이 갑자기 생기면 즉시 119에 전화해야 합니다.'
+      ]
+    }
+  };
+
+  function gradeOf(total){
+    if(total <= 3) return 'green';
+    if(total <= 7) return 'amber';
+    return 'red';
+  }
+
+  // Tailored guidance per selected answer / total score.
+  function buildGuide(ans, total){
+    var out = [];
+    if(ans.bp === 'elevated' || ans.bp === 'high'){
+      out.push({ tag:'혈압', text:'가정혈압을 아침·저녁으로 기록하고, 내과 진료에서 혈압약 복용·조절 여부를 의사와 상의해 보시는 것을 고려하세요.' });
+    }
+    if(ans.diabetes === 'yes'){
+      out.push({ tag:'당뇨', text:'공복혈당과 당화혈색소(HbA1c) 정기 검사를 챙기고, 혈당 관리 계획을 의사와 상의해 보시는 것을 고려하세요.' });
+    }
+    if(ans.heart === 'yes'){
+      out.push({ tag:'심장질환', text:'심전도(24시간 홀터 등)·심장초음파 검사와 항응고제 등 예방 치료 필요 여부를 의사와 상의해 보시는 것을 고려하세요.' });
+    }
+    if(ans.cholesterol === 'yes'){
+      out.push({ tag:'고지혈증', text:'지질(콜레스테롤) 혈액검사를 주기적으로 확인하고, 식단·약물 관리 여부를 의사와 상의해 보시는 것을 고려하세요.' });
+    }
+    if(ans.smoking === 'current'){
+      out.push({ tag:'흡연', text:'금연 클리닉·금연 상담 등 전문 도움을 받는 것을 고려하세요.' });
+    } else if(ans.smoking === 'past'){
+      out.push({ tag:'과거 흡연', text:'과거 흡연도 위험인자에 해당하니 재흡연하지 않도록 유지하고, 정기 검진에서 혈압·혈당·지질 확인을 고려하세요.' });
+    }
+    if(ans.exercise === 'no'){
+      out.push({ tag:'운동 부족', text:'무리 없는 선에서 주 3~5회, 하루 30분 걷기를 고려하세요.' });
+    }
+    if(ans.family === 'yes'){
+      out.push({ tag:'가족력', text:'뇌졸중 가족력이 있으니 정기 검진에서 혈압·혈당·콜레스테롤 확인을 고려하세요.' });
+    }
+    var age60 = ans.age === '60to69' || ans.age === '70plus';
+    if(age60 || total >= 4){
+      out.push({ tag: age60 ? '연령·복합 위험' : '복합 위험', parts:[
+        { t:'건강검진 때 ' },
+        { b:'경동맥 초음파' },
+        { t:', 기본 혈액검사(혈당·지질), 심전도 검사를 의사와 상의해 보시는 것을 고려하세요.' }
+      ]});
+    }
+    if(total >= 8){
+      out.push({ tag:'복합 위험', text:'위험인자가 여러 개 겹쳐 있으니 가까운 내과·신경과에서 경동맥 초음파·뇌혈관 정밀검사 필요 여부를 상담해 보시는 것을 고려하세요.' });
+    }
+    if(out.length === 0){
+      out.push({ tag:'정기 검진', text:'현재 선택하신 항목 중 추가로 상의해 볼 위험인자는 없습니다. 정기 건강검진에서 혈압·혈당·지질 확인을 고려하세요.' });
+    }
+    return out;
+  }
+
+  var storageOK = false;
+  try {
+    localStorage.setItem('__stroke_check_test', '1');
+    localStorage.removeItem('__stroke_check_test');
+    storageOK = true;
+  } catch(e) { storageOK = false; }
+
+  function readSaved(key){
+    if(!storageOK) return null;
+    try { return localStorage.getItem(LS_PREFIX + key); } catch(e) { return null; }
+  }
+  function save(key, val){
+    if(!storageOK) return;
+    try { localStorage.setItem(LS_PREFIX + key, val); } catch(e) {}
+  }
+  function clear(key){
+    if(!storageOK) return;
+    try { localStorage.removeItem(LS_PREFIX + key); } catch(e) {}
+  }
+
+  var itemsEl = document.getElementById('items');
+  var resultCard = document.getElementById('resultCard');
+  var scoreEl = document.getElementById('score');
+  var scoreUnitEl = document.getElementById('scoreUnit');
+  var scoreMaxEl = document.getElementById('scoreMax');
+  var gradeTag = document.getElementById('gradeTag');
+  var gradeText = document.getElementById('gradeText');
+  var resultHint = document.getElementById('resultHint');
+  var tipsEl = document.getElementById('tips');
+  var guideEl = document.getElementById('guide');
+  var guideTitle = document.getElementById('guideTitle');
+  var guideList = document.getElementById('guideList');
+  var resetBtn = document.getElementById('resetBtn');
+  var progressCount = document.getElementById('progressCount');
+  var progressFill = document.getElementById('progressFill');
+  var progressTrack = document.getElementById('progressTrack');
+
+  var answers = {};
+
+  // Build checklist
+  ITEMS.forEach(function(it){
+    var wrap = document.createElement('div');
+    wrap.className = 'item';
+    var h = document.createElement('h3');
+    h.className = 'q';
+    h.textContent = it.q;
+    var opts = document.createElement('div');
+    opts.className = 'opts';
+    it.options.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = o.t;
+      b.dataset.item = it.key;
+      b.dataset.value = o.v;
+      b.setAttribute('aria-pressed', 'false');
+      opts.appendChild(b);
+    });
+    wrap.appendChild(h);
+    wrap.appendChild(opts);
+    itemsEl.appendChild(wrap);
+  });
+
+  function findOption(key, val){
+    var it = ITEMS.find(function(x){ return x.key === key; });
+    if(!it) return null;
+    return it.options.find(function(o){ return o.v === val; }) || null;
+  }
+
+  // Load saved answers (read only, never write on load)
+  ITEMS.forEach(function(it){
+    var v = readSaved(it.key);
+    if(v && it.options.some(function(o){ return o.v === v; })){
+      answers[it.key] = v;
+      var b = itemsEl.querySelector('.opt[data-item="' + it.key + '"][data-value="' + v + '"]');
+      if(b) b.setAttribute('aria-pressed', 'true');
+    }
+  });
+
+  function setTag(el, textEl, cls, text){
+    el.className = 'tag ' + cls;
+    textEl.textContent = text;
+    el.hidden = false;
+  }
+
+  function renderGuide(ans, total){
+    guideList.innerHTML = '';
+    var list = buildGuide(ans, total);
+    list.forEach(function(g){
+      var li = document.createElement('li');
+      var tg = document.createElement('span');
+      tg.className = 'guide-tag';
+      tg.textContent = g.tag;
+      var tx = document.createElement('div');
+      tx.className = 'guide-text';
+      if(g.parts){
+        g.parts.forEach(function(p){
+          if(p.b){
+            var st = document.createElement('strong');
+            st.textContent = p.b;
+            tx.appendChild(st);
+          } else {
+            tx.appendChild(document.createTextNode(p.t));
+          }
+        });
+      } else {
+        tx.textContent = g.text;
+      }
+      li.appendChild(tg);
+      li.appendChild(tx);
+      guideList.appendChild(li);
+    });
+  }
+
+  function update(){
+    var count = Object.keys(answers).length;
+    var total = 0;
+    ITEMS.forEach(function(it){
+      var v = answers[it.key];
+      if(v){
+        var o = findOption(it.key, v);
+        if(o) total += o.s;
+      }
+    });
+    var complete = count === ITEMS.length;
+    resetBtn.disabled = count === 0;
+
+    // Progress
+    progressCount.textContent = count + ' / 8 항목 응답';
+    progressFill.style.width = (count / ITEMS.length * 100) + '%';
+    progressTrack.setAttribute('aria-valuenow', String(count));
+
+    // Result card
+    if(count === 0){
+      scoreEl.textContent = '—';
+      scoreUnitEl.hidden = true;
+      scoreMaxEl.hidden = true;
+      gradeTag.hidden = true;
+      tipsEl.hidden = true;
+      tipsEl.innerHTML = '';
+      guideEl.hidden = true;
+      guideList.innerHTML = '';
+      resultCard.dataset.state = '';
+      resultHint.textContent = '위 체크리스트 8개 항목에 모두 답하면 참고 점수·등급과 맞춤 안내가 여기에 표시됩니다.';
+      return;
+    }
+
+    scoreEl.textContent = String(total);
+    scoreUnitEl.hidden = false;
+    scoreMaxEl.hidden = false;
+
+    if(!complete){
+      gradeTag.hidden = true;
+      tipsEl.hidden = true;
+      tipsEl.innerHTML = '';
+      guideEl.hidden = true;
+      guideList.innerHTML = '';
+      resultCard.dataset.state = '';
+      resultHint.textContent = '8개 항목 중 ' + count + '개에 답했습니다. 모두 답하면 참고 등급과 맞춤 검사·행동 안내가 함께 나옵니다.';
+      return;
+    }
+
+    var g = gradeOf(total);
+    var grade = GRADES[g];
+    resultCard.dataset.state = g;
+    setTag(gradeTag, gradeText, g, grade.label);
+    resultHint.textContent = '8개 항목에 모두 답했습니다. 참고 점수와 등급은 진단이 아닌 참고용입니다.';
+
+    tipsEl.innerHTML = '';
+    grade.tips.forEach(function(t){
+      var li = document.createElement('li');
+      li.textContent = t;
+      tipsEl.appendChild(li);
+    });
+    tipsEl.hidden = false;
+
+    renderGuide(answers, total);
+    guideEl.hidden = false;
+  }
+
+  itemsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.opt');
+    if(!btn) return;
+    var key = btn.dataset.item;
+    var val = btn.dataset.value;
+    if(answers[key] === val){
+      delete answers[key];
+      clear(key);
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      answers[key] = val;
+      save(key, val);
+      var siblings = itemsEl.querySelectorAll('.opt[data-item="' + key + '"]');
+      for(var i = 0; i < siblings.length; i++){
+        siblings[i].setAttribute('aria-pressed', siblings[i] === btn ? 'true' : 'false');
+      }
+    }
+    update();
+  });
+
+  resetBtn.addEventListener('click', function(){
+    ITEMS.forEach(function(it){
+      delete answers[it.key];
+      clear(it.key);
+      var siblings = itemsEl.querySelectorAll('.opt[data-item="' + it.key + '"]');
+      for(var i = 0; i < siblings.length; i++){
+        siblings[i].setAttribute('aria-pressed', 'false');
+      }
+    });
+    update();
+    window.scrollTo(0, 0);
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
